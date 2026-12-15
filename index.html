@@ -1,0 +1,521 @@
+<!DOCTYPE html "-//W3C//DTD XHTML 1.0 Strict//DE" 
+	  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+	<title>Farbenw&ue;rfel</title>
+	<meta charset="utf-8"/>
+	<meta name="© Copyright 2021" content="by SKI Sir Kurtchen Informatics" />
+	<meta name="Autor" content="Jörg Zurkirchen" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<style>
+		.q1 {
+			border: 		 1px solid black; 
+			border-collapse: collapse;
+			padding:		 0;
+			text-align: 	 center;
+			font-family: 	 Helvetica, Century Gothic, Arial, sans-serif;
+			font-weight:	 bold;
+		}
+		
+		.q {
+			border: 		 0px solid black; 
+			border-collapse: collapse;
+			padding:		 0;
+			text-align: 	 center;
+			font-family: 	 Helvetica, Century Gothic, Arial, sans-serif;
+			font-weight:	 bold;
+		}
+		
+		p {
+			margin: 		0.5em 0;
+			vertical-align: middle;
+			line-height: 	1.0;
+		}
+	
+		td.italic {
+			font-weight: 	bold;
+			font-style: 	italic;
+		}
+		
+		td.normal {
+			font-weight: 	400;
+			font-style: 	normal;
+		}
+		
+		.f {
+			border: 		 1px solid black; 
+			border-collapse: collapse;
+			padding:		 0;	
+		}
+		
+		.f0 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	normal;
+		}
+		
+		.f1 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	normal;
+		}
+		
+		.f2 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	italic;
+		}
+		
+		.f3 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	italic;
+		}
+				
+		.f4 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	normal;
+		}
+		
+		.f5 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	normal;
+		}
+		
+		.f6 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	italic;
+		}
+		
+		.f7 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	italic;
+		}
+			
+		.f8 {
+			font-family: 	"Brush Script MT", cursive;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	normal;
+		}
+	</style>
+	<script>
+		document.onkeydown = function(e){
+			switch(e.keyCode){
+				case 67: /*c*/ zcol = true;  zgray = false; zwhite = false; print_color_square(p4, p3, p2, p1); break;
+				case 71: /*g*/ zcol = false; zgray = true;  zwhite = false; print_color_square(p4, p3, p2, p1); break;
+				case 87: /*w*/ zcol = false; zgray = false; zwhite = true;  print_color_square(p4, p3, p2, p1); break;
+				case 84: /*t*/ hint(nnext); break;
+				case 81: /*q*/ create_eq(); break;
+				default: break;
+			}
+		}
+	
+		function xcol(p){
+			switch(p){
+				case "c": zcol = true;  zgray = false; zwhite = false; print_color_square(p4, p3, p2, p1); break;
+				case "g": zcol = false; zgray = true;  zwhite = false; print_color_square(p4, p3, p2, p1); break;
+				case "w": zcol = false; zgray = false; zwhite = true;  print_color_square(p4, p3, p2, p1); break;
+				default: break;
+			}
+		}
+		
+		function maxnn(){
+			var t;
+			console.log("maxnn();");
+			w  = window.innerWidth - 350;
+			h  = window.innerHeight;
+			qs = Math.min(w, h) - 80;
+			qq = Math.max(Math.floor(qs/12)*2, 20);
+			t  = "Window = " + w + " x " + h + " -> qq = " + qq; 
+			console.log(t);
+		}
+		
+		function rand6(){
+			var i, j, k, t;
+			var b = new Array(6).fill(1),
+				c = new Array(6).fill(1);
+			
+			for(i=6;i>0;i--){
+				k = Math.floor(Math.random()*i + 1);
+				for(j=0; k>0; k-=b[j], j++);
+				b[j-1] = 0;
+				s[i-1] = j-1;
+			}
+			
+			for(i=6;i>0;i--){
+				k = Math.floor(Math.random()*i + 1);
+				for(j=0; k>0; k-=c[j], j++);
+				c[j-1] = 0;
+				u[i-1] = j-1;
+			}
+		}
+		
+		function create_eq(){
+			var i, i1, j, j1, k;
+			
+			rand6();
+			for(i=0;i<6;i++) 
+				for(j=0;j<6;j++){
+					qcc[i][j] = eqc[s[i]][j];
+					qzz[i][j] = eqz[s[i]][j];
+				}
+			
+			rand6();
+			for(i=0;i<6;i++) 
+				for(j=0;j<6;j++){
+					cc[i][j] = qcc[i][s[j]];
+					zz[i][j] = qzz[i][s[j]];
+				}
+		}
+		
+		function startw1(){
+			var i;
+			rand6();
+			for(i=0;i<6;i++){
+				cc[0][i] = cc[1][i] = cc[2][i] = cc[3][i] = cc[4][i] = cc[5][i] = s[i];
+				zz[i][0] = zz[i][1] = zz[i][2] = zz[i][3] = zz[i][4] = zz[i][5] = i;
+			}
+			publish_square();
+		}
+		
+		function startw2(){
+			var i, j;
+			create_eq();
+			rand6();
+			for(i=0;i<6;i++)
+				for(j=0;j<6;j++) {
+					zz[i][j] = cc[i][j];
+					cc[i][j] = s[i];
+				}
+			publish_square();		
+		}
+		
+		function startw3(){
+			var i, j;
+			create_eq();
+			for(i=0;i<6;i++)
+				for(j=0;j<6;j++) zz[i][j] = i;
+			publish_square();		
+		}
+		
+		function startw4(){
+			var i, j;
+			create_eq();
+			rand6();
+			for(i=0;i<6;i++)
+				for(j=0;j<6;j++) zz[i][j] = s[zz[i][j]];
+			publish_square();
+		}
+		
+		function update_timer(n1){
+			var n1, t1, t2, t3, t4, t5, t6, t12, t34, t56, tt2, cx;
+			var t = "update_timer(" + n1 + ");"; console.log(t);
+			
+			document.getElementById("comment").innerHTML = "";
+			
+			tt2 = new Date();
+			tt2 = (tt2.getTime() - tt0)/1000; 
+			tt2 = Math.floor(tt2 + 0.5);
+			t12 = Math.floor(tt2/3600);
+			t34 = Math.floor(tt2/60) % 60;
+			t56 = tt2 % 60;
+			
+			t1 = Math.floor(t12/10); t2 = t12 % 10;
+			t3 = Math.floor(t34/10); t4 = t34 % 10;
+			t5 = Math.floor(t56/10); t6 = t56 % 10;
+			tt1 = "&thinsp;" + t1 + t2 + ":" + t3 + t4 + ":" + t5 + t6 + "&thinsp;";
+			document.getElementById("timer").innerHTML = tt1;
+		}
+		
+		function mute(){
+			$mute = !$mute;
+			document.getElementById("mute").innerHTML = $mute ? "&#x1f507;" : "&#x1f50a;";
+		}
+		
+		function check(n){
+				/* check for correct sequence; check for finished; beep if in error */
+			var n, nx = n, t;
+			var t;
+			if(n3!=26) t = "check(" + nx + "); nnext=" + nnext + "; n3=" + n3;
+			else t = "check(" + nx + "); nnext=" + alpha.substr(nnext,1) + "; n3=" + n3;
+			console.log(t);
+			
+			if (nx == nnext){						/* next number clicked ok */
+				update_timer(nx);
+				nnext++;
+				/* update "next number" */
+				if(n3!=26) t = "&nbsp;" + nnext + "&nbsp;";
+				else t = "&nbsp;" + alpha.substr(nnext,1) + "&nbsp;";
+				
+				document.getElementById("nextn").innerHTML = t;
+				
+				if (nx < n3){						/* ok, but not finished yet */
+					return;
+				}
+				else if (nx == n3){	 				/* ok, and finished */
+					dingdong("finish");
+					congrat();
+					t = "&thinsp; &nbsp; &thinsp;"; /* clear "next number" */
+					document.getElementById("nextn").innerHTML = t;
+					return;
+				}
+			}
+			else if(nx == nnext-1 | nnext > n3){
+				return;			/* ignore any more clicks on same previous number (without beep) */
+			}
+						
+			dingdong("CG");		/* number clicked is out of sequence -> signal error melody and continue */
+		}
+		
+		function dingdong(melody) {
+			var melody;
+			var t;
+			var x = document.createElement("AUDIO");
+			
+			if($mute) return;
+			
+			if (x.canPlayType("audio/mpeg")) {
+				t = "images/" + melody + ".mp3";
+				x.setAttribute("src",t);
+			} else {
+				t = "images/" + melody + ".mid";
+				x.setAttribute("src",t);
+			}
+			
+			x.setAttribute("autoplay", "autoplay");
+			document.body.appendChild(x);
+			console.log("dingdong(" + melody + ");");
+		}
+	
+		function congrat(){
+			var t = "congrat();"; console.log(t);
+			var tt2, tt3, tt4, t12, t34, t56, t56000;
+			tt3 = new Date();
+			tt3 = tt3.getTime() - tt0; 		/* ms */
+			tt4 = tt3;						/* ms */
+			tt2 = tt3 / 1000;				/* sec */
+			tt2 = tt2.toFixed(3);			/* sec.000 */
+			/*tt2 = Math.floor(tt2 + 0.5); 	 sec integer */
+
+			t12 = Math.floor(tt2/3600); 	/* h */
+			t34 = Math.floor(tt2/60) % 60; 	/* min */
+			t56 = tt2 - 3600 * t12 - 60 * t34; /* sec.000 */
+			t56000 = (tt4 - 3600000 * t12 - 60000 * t34)/1000; /* sec.000 */
+			t56000 = t56000.toFixed(3);
+			tt4 = tt4 / (1000 * n3); 		/* sec per number */
+			tt4 = tt4.toFixed(3);
+			
+			if(n3!=26) t  = "BRAVO! Du hast es geschafft und alle Zahlen von 1 bis " + 
+						  n3 + " gefunden.<br />Zeit: ";
+			else t  = "BRAVO! Du hast es geschafft und alle Buchstaben von A bis Z " +
+						 "gefunden.<br />Zeit: ";
+			
+			if (t56000 < 0) {t56000 += 60; t34 -= 1;}
+			if (t34 < 0) {t34 += 60; t12 -= 1;}
+			if (t12 > 0) {t += t12 + "h"}
+			if (t12 > 0 || t34 > 0) {t += t34 + "&prime;"}
+			t += t56000 + '&Prime;, &#x2300; ' + tt4 + "&Prime; pro ";
+			if(n3!=26) t += "Zahl";
+			else		  t += "Buchstabe";
+			document.getElementById("comment2").innerHTML = t;
+		}
+		
+		function restartq(){
+			var tt1;
+			
+			nnext = 1;
+			tt0 = new Date();
+			tt0 = Number(tt0.getTime());
+			tt1 = "00:00:00";
+			document.getElementById("timer").innerHTML = tt1;
+			
+			nn = 1; nnext = 1;	/* update "next number" */
+			if(n3!=26) document.getElementById("nextn").innerHTML = "&nbsp;1&nbsp;";
+			else 		  document.getElementById("nextn").innerHTML = "&nbsp;A&nbsp;";
+			
+			t = "";
+			document.getElementById("comment").innerHTML = t;
+			document.getElementById("comment2").innerHTML = t;
+		}
+		
+		function publish_square(){
+			var i, j, k, n, m, t;
+			var radius   = Math.floor(qq/2),
+				 fontsize = qq,
+				 width	 = qq+2,
+				 height	 = qq;
+			
+			t = "publish_square():";
+			for(i=0;i<6;i++){
+				t += "\n";
+				for(j=0;j<6;j++) t += " " + cc[i][j] + zz[i][j];
+			}
+			console.log(t);
+			
+			t = '<table style="border:0px solid black; padding:0; margin:0;' + 
+							'border-collapse: collapse; text-align:center; ' +
+							'font-size:' + fontsize + 'px;">';
+			
+			for(i=0;i<6;i++){
+				t += '<tr style="height:' + qq + 'px; border:0px solid black; ' + 
+							'padding:1px; border-collapse:collapse; text-align:center;">';
+				
+				for(j=0;j<6;j++){
+					t += '<td style="width:' + width + 'px; border:0px solid white; ' + 
+							'border-collapse:collapse; text-align:center; ' +
+							'line-height:' + height + 'px; ' +
+							'background-color:' + color[cc[i][j]] +
+							'; color:' + bgcolor[cc[i][j]] +
+							'; border-radius:' + radius + 
+							'px; padding:0 0 2px 0; margin:0 0 0 0;">' + points[zz[i][j]] + '</td>';
+				}
+				t += '</tr>';
+			}
+			
+			t += '</table>';
+			
+			document.getElementById("quad").innerHTML = t;
+			console.log(t);
+		}
+		
+/*=====================================================================*/
+		var n1 = 10, q1 = 10, qq = 0;
+		var tab = "\x09".toString(16),
+			nl  = "\x10".toString(16) + "\x13".toString(16);
+		var r = [0],	/* r[0]...r[35] = rand(0...35) */
+			s = [0],	/* s[0]...s[5]  = rand(0...5)  */
+			u = [0];	/* u[0]...u[5]  = rand(0...5)  */
+		var cc = Array(36).fill().map(() => Array(36)),
+			zz = Array(36).fill().map(() => Array(36));
+		
+					/* red			orange		yellow 	*/ 
+		var color  = ["#EE0000",  "#FF7020",  "#FFF000", 
+					/* green		blue		violet 	*/ 
+					  "#00A000",  "#1E90FF",  "#671C9D"]; 
+								/*  5070FF 		9032EF  
+												8030D0 */
+					/* red			pink		yellow */ /*
+		var color  = ["#F00000",  "#FF40F0",  "#E0E000",  */
+					/* green		light blue	violet */ /*
+					  "#00B000",  "#80C0F0",  "#8050B0"]; */
+								/*  87CEFF  */
+					/* red			pink		yellow */ 
+		var bgcolor= ["#000000",  "#111111",  "#111111", 
+					/* green		light blue	violet */ 
+					  "#000000",  "#111111",  "#000000"]; 
+		
+		var points = ["&#x2680;", "&#x2681;", "&#x2682;", 
+					  "&#x2683;", "&#x2684;", "&#x2685;"];
+		
+		var eqc = [[2,4,5,0,1,3],
+				   [1,5,0,3,2,4],
+				   [5,0,4,2,3,1],
+				   [0,1,3,5,4,2],
+				   [4,3,2,1,5,0],
+				   [3,2,1,4,0,5]];
+		var eqz = [[5,0,2,4,1,3],
+				   [0,4,1,5,3,2],
+				   [1,3,5,0,2,4],
+				   [2,5,0,3,4,1],
+				   [3,1,4,2,0,0],
+				   [4,2,3,1,5,5]];
+		var q66 = Array(6).fill().map(() => Array(6)),
+			q00 = Array(6).fill().map(() => Array(6)),
+			qcc = Array(6).fill().map(() => Array(6)),
+			qc  = Array(6).fill().map(() => Array(6)),
+			qzz = Array(6).fill().map(() => Array(6)),
+			qz  = Array(6).fill().map(() => Array(6));
+		var fontsize;
+		var num = [];
+		
+		var test = false;
+		var $mute = false;
+		
+		var bcr = [], bcg = [], bcb = [], /* background color r, g, b per number */
+			 cr = [],  cg = [],  cb = []; /* color r, g, b per number */
+		var alpha = " ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		
+		maxnn();
+		rand6();
+		</script>
+	</head>
+	<body>
+	<table style="width:100%; border:0 solid black; border-collapse:collapse;
+					  margin-top:0; vertical-align:center;">
+		<tr><td><h1 style="margin:0; color:blue; text-align:center; padding:0;">Farbenwürfel</h1></td></tr>
+		<tr style="vertical-align:top;">
+			<td style="width:300px; border:0 solid black; margin:0; padding-top:10px;">
+				<table width="300px">
+					<tr width="300px">
+						<td width="150px">
+							<div style="width:150px;">
+							<button type="button" value="w1" onmousedown="startw1()" style="width:150px;">
+								<img src="images/w1.jpg" alt="w1" style="width:140px; height:140px;" 
+								title="Pro Kolonne gleiche Farbe und Zahlen aufsteigend" />
+							</input>
+							</div>
+						</td>
+						<td width="150px">
+							<div style="width:150px;">
+							<button type="button" value="w2" onmousedown="startw2()" style="width:150px;">
+								<img src="images/w2.jpg" alt="w1" style="width:140px; height:140px;" 
+								title="Pro Zeile gleiche Farbe, aber Zahlen gemischt" />
+							</input>
+							</div>
+						</td>
+					</tr>
+					<tr width="300px">
+						<td width="150px">
+							<div style="width:150px;">
+							<button type="button" value="w3" onmousedown="startw3()" style="width:150px;">
+								<img src="images/w3.jpg" alt="w1" style="width:140px; height:140px;" 
+								title="Pro Kolonne Zahlen aufsteigend, aber Farben gemischt" />
+							</div>
+						</td>
+						<td width="150px">
+							<div style="width:150px;">
+							<button type="button" value="w4" onmousedown="startw4()" style="width:150px;">
+								<img src="images/w4.jpg" alt="w1" style="width:140px; height:140px;" 
+								title="Alle Farben und Zahlen in Zeilen und Kolonnen durcheinander" />
+							</div>
+						</td>
+					</tr>
+				</table>
+				<p id="start" style="margin-left:45px;"></p>
+				<p id="timer" style="text-align:center; margin-left:120px; background-color:#00aaff; color:#ffffff; width:75px; height:20px;
+					font-weight:bold; font-size:100%; outline-style:outset; outline-color:#cc33ff #99ccff; border-width:1mm;" title="Timer hh:mm:ss">
+					00:00:00</p>
+				<p style="margin-top:1em; margin-left:125px;">
+					<button type="button" value="w" onclick="mute()" style="background-color: #ffffff; margin:0 0 0 15px; border:1px; padding:0; font-size:150%;" id="mute" title="Ton ein/aus">&#x1f50a;</button>
+				</p>
+				<p id="comment" class="normal" style="font-weight:400;"></p>
+			</td>				
+			<td style="font-size:100%; font-weight:bold; margin:0; vertical-align:top; padding-left:20px;">
+			<div>
+			<p id="quad" style="margin: 0 0 0 20px;">Jede Würfelzahl 
+			<span style="font-size:200%; vertical-align:-5px; color:blue;">&#x2680;</span> 
+			bis 
+			<span style="font-size:200%; vertical-align:-5px; color:blue;">&#x2685;</span> 
+			wird mit jeder der sechs Farben kombiniert.</p>
+			<p style="text-align:left; font-size:100%; margin:1em 0 0 15px; color:#0000ff;"><strong><a href="https://www.sfs-witikon.ch/gehirntraining" title="sfs-witikon.ch/gehirntraining">weitere Spiele</a></strong></p>
+			<p style="font-size:small; margin:1em 0 0 15px; font-weight:400;">&copy; 2021<br />
+			Designed &amp; programmed by J&#x1F642;RG</p>
+			</div>
+			<p id="comment2" style="margin:0; color:blue;"></p>
+			</td>
+		</tr>
+	</table>
+	</body>
+	</html>
